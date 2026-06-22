@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umutoniwase Doreen — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181F;
+    --paper:#F7F3EC;
+    --indigo:#1B1F3B;
+    --coral:#FF6B5B;
+    --sage:#8FA998;
+    --line: rgba(22,24,31,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--coral);
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; line-height:1.05;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,243,236,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .nav-name{font-family:'Fraunces', serif; font-weight:600; font-size:18px;}
+  .nav-links{display:flex; gap:28px; font-size:14px;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a:hover{color:var(--coral);}
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--ink);
+    padding:8px 16px;
+    border-radius:2px;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper);}
+
+  /* HERO */
+  .hero{
+    padding:120px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .hero h1{
+    font-size:clamp(42px, 7vw, 84px);
+    max-width:880px;
+    margin-top:18px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--coral);
+  }
+  .hero-sub{
+    margin-top:28px;
+    font-size:18px;
+    max-width:540px;
+    color:rgba(22,24,31,0.72);
+    line-height:1.55;
+  }
+  .hero-meta{
+    display:flex; gap:40px; margin-top:56px; flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:'JetBrains Mono', monospace; font-size:12px; color:rgba(22,24,31,0.55);}
+  .hero-meta strong{display:block; font-family:'Fraunces', serif; font-size:26px; font-weight:600; color:var(--ink); margin-bottom:2px;}
+
+  /* sketch-to-screen signature graphic */
+  .sketch-rail{
+    margin-top:70px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:linear-gradient(90deg, transparent 49.6%, var(--line) 49.6%, var(--line) 50.4%, transparent 50.4%);
+    padding:0;
+    overflow:hidden;
+  }
+  .sketch-rail svg{display:block; width:100%; height:auto;}
+
+  section{padding:90px 0; border-top:1px solid var(--line);}
+  .section-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:16px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);}
+  .section-head .eyebrow{margin-bottom:10px; display:block;}
+
+  /* PROJECTS */
+  .project{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap:48px;
+    padding:48px 0;
+    border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .project:last-child{border-bottom:none;}
+  .project:nth-child(even){grid-template-columns: 1.1fr 0.9fr;}
+  .project:nth-child(even) .project-visual{order:2;}
+  .project-visual{
+    border-radius:6px;
+    aspect-ratio:4/3;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .project-visual .frame{
+    position:absolute; inset:14px;
+    border-radius:3px;
+    background:rgba(255,255,255,0.92);
+    display:flex; flex-direction:column; gap:8px; padding:14px;
+  }
+  .project-visual .frame .bar{height:8px; border-radius:2px;}
+  .project-visual .tag{
+    position:absolute; top:16px; left:16px;
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    background:var(--ink); color:var(--paper);
+    padding:4px 10px; border-radius:2px; letter-spacing:0.05em;
+  }
+  .ubs{background:linear-gradient(135deg,#2E2B7E,#5B4FE0);}
+  .care{background:linear-gradient(135deg,#0E5C56,#1FA89B);}
+  .rtms{background:linear-gradient(135deg,#0E3B24,#1B7A45);}
+
+  .project-body .eyebrow{margin-bottom:12px;}
+  .project-body h3{font-size:30px; margin-bottom:14px;}
+  .project-body p{font-size:15.5px; line-height:1.65; color:rgba(22,24,31,0.75); margin-bottom:18px;}
+  .project-tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .project-tools span{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    border:1px solid var(--line); padding:5px 10px; border-radius:20px;
+    color:rgba(22,24,31,0.65);
+  }
+  .project-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:13px;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+  .project-link:hover{color:var(--coral); border-color:var(--coral);}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .skill-card{background:var(--paper); padding:32px 28px; min-height:150px; display:flex; flex-direction:column; justify-content:space-between;}
+  .skill-card .num{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--coral);}
+  .skill-card h4{font-family:'Fraunces', serif; font-size:21px; font-weight:600; margin-top:36px;}
+
+  /* PROCESS / ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  .about-grid p{font-size:17px; line-height:1.75; color:rgba(22,24,31,0.78); margin-bottom:20px;}
+  .about-grid p:first-of-type{font-family:'Fraunces',serif; font-size:23px; font-weight:500; color:var(--ink); line-height:1.5;}
+  .stat-row{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line);}
+  .stat-row .stat{display:flex; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--line);}
+  .stat-row .stat .label{font-family:'JetBrains Mono', monospace; font-size:12.5px; color:rgba(22,24,31,0.6); align-self:center;}
+  .stat-row .stat .val{font-family:'Fraunces', serif; font-size:28px; font-weight:600;}
+
+  /* CONTACT */
+  footer{
+    background:var(--indigo); color:var(--paper);
+    padding:100px 0 56px;
+  }
+  footer .wrap{display:flex; flex-direction:column; gap:36px;}
+  footer h2{font-size:clamp(34px,6vw,64px); color:var(--paper); max-width:760px;}
+  footer h2 em{color:var(--coral); font-style:italic;}
+  .contact-links{display:flex; gap:36px; flex-wrap:wrap; margin-top:16px;}
+  .contact-links a{
+    font-family:'JetBrains Mono', monospace; font-size:14px;
+    border-bottom:1px solid rgba(247,243,236,0.4); padding-bottom:6px;
+  }
+  .contact-links a:hover{border-color:var(--coral); color:var(--coral);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    margin-top:60px; padding-top:24px; border-top:1px solid rgba(247,243,236,0.18);
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color:rgba(247,243,236,0.5);
+  }
+
+  @media (max-width:760px){
+    .project, .project:nth-child(even){grid-template-columns:1fr;}
+    .project:nth-child(even) .project-visual{order:0;}
+    .skills-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .hero-meta{gap:28px;}
+    nav .nav-links{display:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--coral); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Doreen U.</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">UI/UX Designer — Kigali, Rwanda</span>
+    <h1>I turn loose ideas into screens<br>people actually <em>trust</em>.</h1>
+    <p class="hero-sub">Three years designing websites, dashboards, and mobile apps — from a religious-resource hub to a rugby federation's entire digital home. My strength is imagining the thing, then making it real, pixel by pixel.</p>
+
+    <div class="hero-meta">
+      <div><strong>3+ yrs</strong>practicing UI/UX design</div>
+      <div><strong>3</strong>flagship case studies below</div>
+      <div><strong>Figma → React</strong>my working range</div>
+    </div>
+
+    <div class="sketch-rail">
+      <svg viewBox="0 0 1100 170" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <!-- left half: wireframe sketch -->
+        <g stroke="#16181F" stroke-width="1.4" fill="none" opacity="0.75">
+          <rect x="40" y="30" width="190" height="110" rx="3"/>
+          <line x1="40" y1="56" x2="230" y2="56"/>
+          <circle cx="58" cy="43" r="6"/>
+          <rect x="56" y="72" width="155" height="10"/>
+          <rect x="56" y="90" width="110" height="8"/>
+          <rect x="56" y="112" width="60" height="18" rx="2"/>
+        </g>
+        <g stroke="#16181F" stroke-width="1.2" fill="none" opacity="0.55">
+          <rect x="260" y="44" width="160" height="96" rx="3"/>
+          <rect x="276" y="58" width="128" height="8"/>
+          <rect x="276" y="74" width="80" height="8"/>
+          <rect x="276" y="96" width="128" height="30" rx="2"/>
+        </g>
+        <!-- center divider implied by background gradient -->
+        <!-- right half: finished UI -->
+        <g>
+          <rect x="600" y="30" width="190" height="110" rx="8" fill="#FFFFFF" stroke="#16181F" stroke-opacity="0.12"/>
+          <rect x="600" y="30" width="190" height="26" rx="8" fill="#FF6B5B"/>
+          <circle cx="618" cy="43" r="5" fill="#FFFFFF"/>
+          <rect x="616" y="70" width="155" height="9" rx="2" fill="#1B1F3B" opacity="0.85"/>
+          <rect x="616" y="88" width="110" height="7" rx="2" fill="#1B1F3B" opacity="0.4"/>
+          <rect x="616" y="110" width="60" height="20" rx="4" fill="#1B1F3B"/>
+        </g>
+        <g>
+          <rect x="830" y="44" width="170" height="96" rx="8" fill="#FFFFFF" stroke="#16181F" stroke-opacity="0.12"/>
+          <rect x="846" y="58" width="138" height="8" rx="2" fill="#1B1F3B" opacity="0.8"/>
+          <rect x="846" y="74" width="90" height="7" rx="2" fill="#1B1F3B" opacity="0.4"/>
+          <rect x="846" y="96" width="138" height="32" rx="4" fill="#8FA998"/>
+        </g>
+        <text x="50" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="#16181F" opacity="0.55">SKETCH</text>
+        <text x="1010" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="#16181F" opacity="0.55" text-anchor="end">SHIPPED</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Selected work</span>
+        <h2>Three problems, three screens.</h2>
+      </div>
+    </div>
+
+    <!-- Project 1: UBS -->
+    <div class="project">
+      <div class="project-visual ubs">
+        <span class="tag">01 — Web Platform</span>
+        <div class="frame">
+          <div class="bar" style="width:60%; background:#5B4FE0;"></div>
+          <div class="bar" style="width:90%; background:#E8E6FB;"></div>
+          <div class="bar" style="width:75%; background:#E8E6FB;"></div>
+          <div class="bar" style="width:40%; background:#2E2B7E; margin-top:auto;"></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="eyebrow">Project UBS</span>
+        <h3>From spreadsheets to a digital resource hub</h3>
+        <p>A religious community managed its resources entirely through Excel. I rebuilt that system as a website — designing the structure, navigation, and visual language that let members find sermons, materials, and announcements without anyone explaining the spreadsheet to them.</p>
+        <div class="project-tools">
+          <span>Figma</span><span>Information architecture</span><span>Design system</span>
+        </div>
+        <a class="project-link" href="https://www.figma.com/design/t5svv3smd3Gy33bwr4qZHI/Project-UBS" target="_blank" rel="noopener">View Figma file →</a>
+      </div>
+    </div>
+
+    <!-- Project 2: CareConnect -->
+    <div class="project">
+      <div class="project-visual care">
+        <span class="tag">02 — Web Platform</span>
+        <div class="frame">
+          <div class="bar" style="width:70%; background:#1FA89B;"></div>
+          <div class="bar" style="width:85%; background:#E6F5F3;"></div>
+          <div class="bar" style="width:55%; background:#E6F5F3;"></div>
+          <div class="bar" style="width:35%; background:#0E5C56; margin-top:auto;"></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="eyebrow">Project CareConnect</span>
+        <h3>Caring for a parent from another country</h3>
+        <p>Built for Rwandans abroad whose family back home need care they can't be physically present for. The platform lets someone book an appointment, sit in on a consultation, and pay a hospital bill — all for a relative in Rwanda — without ever booking a flight.</p>
+        <div class="project-tools">
+          <span>Figma</span><span>User research</span><span>Service design</span>
+        </div>
+        <a class="project-link" href="https://www.figma.com/design/Q6y8ZiDUZ9wRHKPA82SjTI/CareConnect" target="_blank" rel="noopener">View Figma file →</a>
+      </div>
+    </div>
+
+    <!-- Project 3: RTMS -->
+    <div class="project">
+      <div class="project-visual rtms">
+        <span class="tag">03 — Sports Web App</span>
+        <div class="frame">
+          <div class="bar" style="width:65%; background:#1B7A45;"></div>
+          <div class="bar" style="width:88%; background:#E7F2EB;"></div>
+          <div class="bar" style="width:50%; background:#E7F2EB;"></div>
+          <div class="bar" style="width:45%; background:#0E3B24; margin-top:auto;"></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="eyebrow">Project RTMS</span>
+        <h3>Digitizing a rugby federation</h3>
+        <p>Rugby team management was running on paper and word of mouth. I designed the full system end to end — fixtures, team rosters, player profiles, standings — giving an entire federation one place to manage the sport instead of a dozen disconnected habits.</p>
+        <div class="project-tools">
+          <span>Figma</span><span>Dashboard design</span><span>End-to-end UX</span>
+        </div>
+        <a class="project-link" href="https://www.figma.com/design/bPzoZmdSQ2hIlXWzQl2Rau/RTMS" target="_blank" rel="noopener">View Figma file →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Toolkit</span>
+        <h2>What I design with.</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="num">01</span><h4>Figma</h4></div>
+      <div class="skill-card"><span class="num">02</span><h4>Wireframing</h4></div>
+      <div class="skill-card"><span class="num">03</span><h4>Prototyping</h4></div>
+      <div class="skill-card"><span class="num">04</span><h4>User Research</h4></div>
+      <div class="skill-card"><span class="num">05</span><h4>Design Systems</h4></div>
+      <div class="skill-card"><span class="num">06</span><h4>Responsive Design</h4></div>
+      <div class="skill-card"><span class="num">07</span><h4>HTML / CSS</h4></div>
+      <div class="skill-card"><span class="num">08</span><h4>React</h4></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>Why I design.</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I enjoy building websites most — there's something specific about watching an idea that only existed in my head become a thing someone else can click through.</p>
+        <p>Over the past three years I've designed websites, dashboards, and mobile apps across very different worlds: faith communities, healthcare for families split across borders, and sports administration. The common thread is always the same — take something messy or imagined, and give it a shape people can actually use.</p>
+        <p>I work mainly in Figma, from first wireframe through to a usable design system, and I'm comfortable carrying that work into code with HTML/CSS and React when a project needs it.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><span class="label">EXPERIENCE</span><span class="val">3+ years</span></div>
+        <div class="stat"><span class="label">FOCUS</span><span class="val">Web &amp; mobile</span></div>
+        <div class="stat"><span class="label">PROCESS</span><span class="val">Research → System</span></div>
+        <div class="stat"><span class="label">BASED IN</span><span class="val">Kigali, RW</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#FF6B5B;">Let's work together</span>
+    <h2>Have an idea? I'll make<br>it <em>real</em>.</h2>
+    <div class="contact-links">
+      <a href="mailto:umutondoreen@gmail.com">umutondoreen@gmail.com</a>
+      <a href="https://www.linkedin.com/in/umutoniwase-doreen-bb2727269/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Umutoniwase Doreen — UI/UX Designer</span>
+      <span>Built in Figma, shipped on the web</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
